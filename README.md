@@ -1,47 +1,50 @@
-# Kode Python Progres 1 - Kelompok 3
+# Sistem Manajemen Distribusi dan Pengiriman Barang
+**Project UAS Struktur Data (PIF251315) — Kelompok 3**
 
-**Project:** Sistem Manajemen Distribusi dan Pengiriman Barang  
-**Mata Kuliah:** Struktur Data (PIF251315)  
-**Kelompok:** 3  
-**Anggota:**
-- MHD ICHSANUL AMIRULAH / 12550111538
-- FAUZAN DJOHAN AKBAR / 12550111405
+Ketua: MHD Ichsanul Amirulah (12550111538)  
+Anggota: Fauzan Djohan Akbar (12550111405)  
+Bahasa: Python 3.10+ dengan OOP, antarmuka CLI.
 
-## Tujuan paket ini
+## Status pengerjaan
+- **Progres 1:** analisis kebutuhan, rancangan ADT/kelas, pemetaan struktur data, dan prototype awal.
+- **Progres 2:** implementasi dan integrasi Array/List, Linked List, Stack, Queue, BST, dan Hash Table.
+- **Progres 3:** Graph, BFS/DFS, benchmark menyeluruh, grafik, dan penyempurnaan dokumentasi akhir.
 
-Paket ini merupakan **prototype untuk Progres 1**, yang berfokus pada analisis kebutuhan, pemodelan entitas, rancangan awal OOP, dan alur menu CLI. Program ini memperlihatkan kelas Paket, Pelanggan, Kurir, Pengiriman, dan Lokasi serta operasi awal untuk menampilkan, menambahkan, mencari, dan mengubah status paket.
+## Struktur file
+- `main.py` — entry point CLI dan opsi self-test.
+- `app.py` — integrasi fitur aplikasi distribusi.
+- `models.py` — model entitas Paket, Pelanggan, Kurir, Pengiriman, Lokasi.
+- `structures.py` — implementasi manual Linked List, Stack, Queue, BST, Hash Table.
+- `test_progress2.py` — pengujian otomatis struktur data dan integrasi.
+- `JALANKAN_PROGRAM.bat` — shortcut menjalankan program pada Windows.
 
-## Isi folder
+## Menjalankan aplikasi
+Pastikan Python 3.10 atau lebih baru terpasang. Buka terminal pada folder repository, lalu jalankan:
 
-- `main.py` - program CLI prototype dan pemeriksaan dasar.
-- `models.py` - definisi kelas entitas menggunakan dataclass.
-- `JALANKAN_PROGRAM.bat` - menjalankan program melalui Windows.
-
-## Cara menjalankan melalui PowerShell
-
-1. Jalankan:
-
-```powershell
+```bash
 python main.py
 ```
 
-Untuk pemeriksaan dasar:
+Menjalankan pengujian Progres 2:
 
-```powershell
+```bash
 python main.py --self-test
 ```
 
-Alternatif: klik dua kali `JALANKAN_PROGRAM.bat`.
+## Pemetaan struktur data
+| Struktur data | Pemanfaatan |
+|---|---|
+| Array/List | Katalog utama paket dan daftar pelanggan |
+| Linked List | Riwayat perubahan status tiap paket |
+| Stack | Undo perubahan status terakhir (LIFO) |
+| Queue | Antrean paket yang diproses (FIFO) |
+| BST | Pencarian, penambahan, penghapusan, dan traversal paket berdasarkan ID |
+| Hash Table | Pencarian pelanggan berdasarkan ID, collision chaining, load factor, resizing |
+| Graph | Direncanakan untuk Progres 3: jaringan lokasi, BFS, DFS |
 
-## Menu prototype
+Hash Table menggunakan separate chaining. Kapasitas awal 8 dan resizing otomatis ketika load factor melewati 0,75. Data yang dimuat otomatis merupakan 100 record simulasi paket dan 100 record simulasi pelanggan; tidak menggunakan data pribadi nyata.
 
-1. Dashboard dan ringkasan data.
-2. Tampilkan daftar paket.
-3. Tambah paket.
-4. Cari paket dengan penelusuran linear sementara.
-5. Ubah status paket.
-6. Tampilkan pelanggan.
-7. Tampilkan kurir.
-8. Tampilkan lokasi.
-9. Lihat pemetaan tujuh struktur data yang direncanakan.
-0. Keluar.
+## Catatan akademik
+BST biasa memiliki kompleksitas rata-rata O(log n) pada data yang relatif seimbang, tetapi worst-case O(n) ketika pohon skewed. Operasi Hash Table rata-rata O(1) dengan distribusi hash yang baik, dan worst-case O(n) akibat collision. Linked List search/delete berbasis pencarian node adalah O(n), sedangkan insert di tail O(1). Queue dan Stack push/pop/enqueue/dequeue O(1).
+
+Hasil self-test menunjukkan perilaku fungsional, bukan pengukuran benchmark. Pengukuran kinerja 100/1.000/10.000 record dan grafik akan dilengkapi pada Progres 3.
