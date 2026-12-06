@@ -1,0 +1,10 @@
+UJI FUNGSIONAL - SISTEM DISTRIBUSI BARANG
+[OK] Array/List append, akses, update, delete, resize
+[OK] Linked List insert, search, delete, traversal
+[OK] Stack LIFO dan Queue FIFO
+[OK] BST insert/search/delete/preorder/inorder/postorder/ASCII
+[OK] Hash Table collision/separate chaining/load factor/resize
+[OK] Graph berbobot/tidak berbobot, directed/undirected, BFS/DFS
+[OK] Integrasi dataset, update status, undo
+[OK] Validasi input, undo dispatch, sinkronisasi dan hapus seluruh shipment
+HASIL: seluruh pengujian utama LULUS.
