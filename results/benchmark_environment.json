@@ -1,0 +1,11 @@
+{
+  "python_version": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "Tidak dilaporkan oleh lingkungan eksekusi",
+  "sizes": [100, 1000, 10000],
+  "repeats": 5,
+  "search_method": "300 target acak dengan seed tetap",
+  "delete_method": "Target unik acak dengan seed tetap",
+  "insert_method": "100 penambahan; setup struktur dikecualikan",
+  "note": "Waktu rata-rata per operasi; hasil bergantung pada perangkat dan kondisi proses."
+}
