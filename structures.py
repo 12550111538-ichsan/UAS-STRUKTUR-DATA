@@ -1,345 +1,290 @@
-"""Implementasi ADT untuk Progres 2 - Struktur Data Kelompok 3.
+"""Implementasi manual tujuh struktur data untuk proyek distribusi."""
+from __future__ import annotations
+from typing import Any, Callable, Optional
 
-Array/List digunakan pada lapisan aplikasi untuk koleksi paket. Struktur lain
-di bawah dibuat manual agar operasi inti dapat dipelajari dan diuji.
-"""
+class DynamicArray:
+    def __init__(self, capacity: int = 8):
+        self._capacity=max(1,capacity); self._size=0; self._data=[None]*self._capacity
+    def __len__(self): return self._size
+    def __iter__(self):
+        for i in range(self._size): yield self._data[i]
+    def __getitem__(self,i):
+        if i<0: i+=self._size
+        if not 0<=i<self._size: raise IndexError("indeks di luar rentang")
+        return self._data[i]
+    def __setitem__(self,i,v):
+        if i<0: i+=self._size
+        if not 0<=i<self._size: raise IndexError("indeks di luar rentang")
+        self._data[i]=v
+    @property
+    def capacity(self): return self._capacity
+    def _resize(self,n):
+        data=[None]*max(1,n)
+        for i in range(self._size): data[i]=self._data[i]
+        self._data=data; self._capacity=len(data)
+    def append(self,v):
+        if self._size==self._capacity: self._resize(self._capacity*2)
+        self._data[self._size]=v; self._size+=1
+    def insert(self,i,v):
+        if i<0: i=max(0,self._size+i)
+        if i>self._size: raise IndexError("indeks insert di luar rentang")
+        if self._size==self._capacity: self._resize(self._capacity*2)
+        for j in range(self._size,i,-1): self._data[j]=self._data[j-1]
+        self._data[i]=v; self._size+=1
+    def delete(self,i):
+        if i<0: i+=self._size
+        if not 0<=i<self._size: raise IndexError("indeks delete di luar rentang")
+        value=self._data[i]
+        for j in range(i,self._size-1): self._data[j]=self._data[j+1]
+        self._size-=1; self._data[self._size]=None
+        if self._capacity>8 and self._size<=self._capacity//4: self._resize(max(8,self._capacity//2))
+        return value
+    def find_index(self,predicate):
+        for i in range(self._size):
+            if predicate(self._data[i]): return i
+        return -1
+    def remove_first(self,predicate):
+        i=self.find_index(predicate)
+        if i<0: return False
+        self.delete(i); return True
+    def update_first(self,predicate,value):
+        i=self.find_index(predicate)
+        if i<0: return False
+        self._data[i]=value; return True
+    def to_list(self): return [self._data[i] for i in range(self._size)]
 
-
-class NodeRiwayat:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-
-
+class LinkedListNode:
+    def __init__(self,value): self.value=value; self.next=None
 class LinkedList:
-    """Singly linked list untuk menyimpan riwayat status paket."""
-
-    def __init__(self):
-        self.head = None
-        self.tail = None
-        self.size = 0
-
-    def insert(self, data):
-        node = NodeRiwayat(data)
-        if self.head is None:
-            self.head = self.tail = node
-        else:
-            self.tail.next = node
-            self.tail = node
-        self.size += 1
-        return node
-
-    def search(self, predicate):
-        current = self.head
-        while current:
-            if predicate(current.data):
-                return current.data
-            current = current.next
+    def __init__(self): self.head=None; self.tail=None; self.size=0
+    def __len__(self): return self.size
+    def append(self,value):
+        n=LinkedListNode(value)
+        if self.tail is None: self.head=self.tail=n
+        else: self.tail.next=n; self.tail=n
+        self.size+=1
+    def prepend(self,value):
+        n=LinkedListNode(value); n.next=self.head; self.head=n
+        if self.tail is None: self.tail=n
+        self.size+=1
+    def insert(self,index,value):
+        if index<0 or index>self.size: raise IndexError("indeks linked list di luar rentang")
+        if index==0: self.prepend(value); return
+        if index==self.size: self.append(value); return
+        prev=self.head
+        for _ in range(index-1): prev=prev.next
+        n=LinkedListNode(value); n.next=prev.next; prev.next=n; self.size+=1
+    def search(self,predicate):
+        n=self.head
+        while n:
+            if predicate(n.value): return n.value
+            n=n.next
         return None
+    def delete(self,predicate):
+        prev=None; n=self.head
+        while n:
+            if predicate(n.value):
+                if prev is None: self.head=n.next
+                else: prev.next=n.next
+                if n is self.tail: self.tail=prev
+                self.size-=1
+                if self.size==0: self.head=self.tail=None
+                return True
+            prev,n=n,n.next
+        return False
+    def traverse(self):
+        out=[]; n=self.head
+        while n: out.append(n.value); n=n.next
+        return out
 
-    def delete(self, predicate):
-        previous = None
-        current = self.head
-        while current:
-            if predicate(current.data):
-                if previous is None:
-                    self.head = current.next
-                else:
-                    previous.next = current.next
-                if current is self.tail:
-                    self.tail = previous
-                self.size -= 1
-                if self.size == 0:
-                    self.head = self.tail = None
-                return current.data
-            previous, current = current, current.next
-        return None
-
-    def traversal(self):
-        hasil = []
-        current = self.head
-        while current:
-            hasil.append(current.data)
-            current = current.next
-        return hasil
-
-    def __len__(self):
-        return self.size
-
-
+class StackNode:
+    def __init__(self,value,next_node=None): self.value=value; self.next=next_node
 class Stack:
-    """Stack berbasis linked node, menerapkan prinsip LIFO."""
-
-    class _Node:
-        def __init__(self, data, next_node=None):
-            self.data = data
-            self.next = next_node
-
-    def __init__(self):
-        self.top_node = None
-        self.size = 0
-
-    def push(self, data):
-        self.top_node = self._Node(data, self.top_node)
-        self.size += 1
-
+    def __init__(self): self.top=None; self.size=0
+    def __len__(self): return self.size
+    def is_empty(self): return self.top is None
+    def push(self,value): self.top=StackNode(value,self.top); self.size+=1
     def pop(self):
-        if self.top_node is None:
-            return None
-        data = self.top_node.data
-        self.top_node = self.top_node.next
-        self.size -= 1
-        return data
-
-    def peek(self):
-        return None if self.top_node is None else self.top_node.data
-
+        if self.top is None: return None
+        value=self.top.value; self.top=self.top.next; self.size-=1; return value
+    def peek(self): return None if self.top is None else self.top.value
     def display(self):
-        hasil = []
-        current = self.top_node
-        while current:
-            hasil.append(current.data)
-            current = current.next
-        return hasil
-
-    def is_empty(self):
-        return self.top_node is None
-
+        out=[]; n=self.top
+        while n: out.append(n.value); n=n.next
+        return out
 
 class Queue:
-    """Queue FIFO menggunakan dua penunjuk front dan rear."""
-
-    class _Node:
-        def __init__(self, data):
-            self.data = data
-            self.next = None
-
-    def __init__(self):
-        self.front_node = None
-        self.rear_node = None
-        self.size = 0
-
-    def enqueue(self, data):
-        node = self._Node(data)
-        if self.rear_node is None:
-            self.front_node = self.rear_node = node
-        else:
-            self.rear_node.next = node
-            self.rear_node = node
-        self.size += 1
-
+    def __init__(self,capacity=8): self._capacity=max(1,capacity); self._data=[None]*self._capacity; self._front=0; self._size=0
+    def __len__(self): return self._size
+    def is_empty(self): return self._size==0
+    def _resize(self,n):
+        data=[None]*n
+        for i in range(self._size): data[i]=self._data[(self._front+i)%self._capacity]
+        self._data=data; self._capacity=n; self._front=0
+    def enqueue(self,value):
+        if self._size==self._capacity: self._resize(self._capacity*2)
+        self._data[(self._front+self._size)%self._capacity]=value; self._size+=1
     def dequeue(self):
-        if self.front_node is None:
-            return None
-        data = self.front_node.data
-        self.front_node = self.front_node.next
-        self.size -= 1
-        if self.front_node is None:
-            self.rear_node = None
-        return data
-
-    def front(self):
-        return None if self.front_node is None else self.front_node.data
-
-    def display(self):
-        hasil = []
-        current = self.front_node
-        while current:
-            hasil.append(current.data)
-            current = current.next
-        return hasil
-
-    def is_empty(self):
-        return self.front_node is None
-
-
-class _BSTNode:
-    def __init__(self, key, value):
-        self.key = key
-        self.value = value
-        self.left = None
-        self.right = None
-
-
-class BinarySearchTree:
-    """BST dengan key string; urutan key mengikuti aturan leksikografis."""
-
-    def __init__(self):
-        self.root = None
-        self.size = 0
-
-    def insert(self, key, value):
-        key = str(key)
-        if self.root is None:
-            self.root = _BSTNode(key, value)
-            self.size = 1
-            return True
-        current = self.root
-        while True:
-            if key == current.key:
-                current.value = value
-                return False
-            if key < current.key:
-                if current.left is None:
-                    current.left = _BSTNode(key, value)
-                    self.size += 1
-                    return True
-                current = current.left
-            else:
-                if current.right is None:
-                    current.right = _BSTNode(key, value)
-                    self.size += 1
-                    return True
-                current = current.right
-
-    def search(self, key):
-        key = str(key)
-        current = self.root
-        while current:
-            if key == current.key:
-                return current.value
-            current = current.left if key < current.key else current.right
-        return None
-
-    def _min_node(self, node):
-        while node.left:
-            node = node.left
-        return node
-
-    def _delete(self, node, key):
-        if node is None:
-            return None, False
-        if key < node.key:
-            node.left, deleted = self._delete(node.left, key)
-            return node, deleted
-        if key > node.key:
-            node.right, deleted = self._delete(node.right, key)
-            return node, deleted
-        if node.left is None:
-            return node.right, True
-        if node.right is None:
-            return node.left, True
-        successor = self._min_node(node.right)
-        node.key, node.value = successor.key, successor.value
-        node.right, _ = self._delete(node.right, successor.key)
-        return node, True
-
-    def delete(self, key):
-        self.root, deleted = self._delete(self.root, str(key))
-        if deleted:
-            self.size -= 1
-        return deleted
-
-    def preorder(self):
-        hasil = []
-        def visit(node):
-            if node:
-                hasil.append(node.key)
-                visit(node.left)
-                visit(node.right)
-        visit(self.root)
-        return hasil
-
-    def inorder(self):
-        hasil = []
-        def visit(node):
-            if node:
-                visit(node.left)
-                hasil.append(node.key)
-                visit(node.right)
-        visit(self.root)
-        return hasil
-
-    def postorder(self):
-        hasil = []
-        def visit(node):
-            if node:
-                visit(node.left)
-                visit(node.right)
-                hasil.append(node.key)
-        visit(self.root)
-        return hasil
-
-
-class HashTable:
-    """Hash table dengan separate chaining dan resizing otomatis."""
-
-    def __init__(self, capacity=8, max_load_factor=0.75):
-        if capacity < 2:
-            raise ValueError("Kapasitas awal minimal 2.")
-        self.capacity = capacity
-        self.max_load_factor = max_load_factor
-        self.buckets = [[] for _ in range(capacity)]
-        self.size = 0
-        self.resize_count = 0
-
-    def hash_function(self, key):
-        text = str(key)
-        nilai = 0
-        for char in text:
-            nilai = (nilai * 31 + ord(char)) % self.capacity
-        return nilai
-
-    @property
-    def load_factor(self):
-        return self.size / self.capacity
-
-    def _insert_without_resize(self, key, value):
-        index = self.hash_function(key)
-        bucket = self.buckets[index]
-        for posisi, (stored_key, _) in enumerate(bucket):
-            if stored_key == key:
-                bucket[posisi] = (key, value)
-                return False
-        bucket.append((key, value))
-        self.size += 1
+        if self.is_empty(): return None
+        value=self._data[self._front]; self._data[self._front]=None
+        self._front=(self._front+1)%self._capacity; self._size-=1; return value
+    def front(self): return None if self.is_empty() else self._data[self._front]
+    def contains(self,value): return value in self.display()
+    def remove(self,value):
+        values=self.display()
+        if value not in values: return False
+        values.remove(value); self._front=0; self._size=0; self._data=[None]*self._capacity
+        for item in values: self.enqueue(item)
         return True
+    def display(self): return [self._data[(self._front+i)%self._capacity] for i in range(self._size)]
 
-    def insert(self, key, value):
-        key = str(key)
-        inserted = self._insert_without_resize(key, value)
-        if inserted and self.load_factor > self.max_load_factor:
-            self.resize(self.capacity * 2)
-        return inserted
-
-    def search(self, key):
-        key = str(key)
-        index = self.hash_function(key)
-        for stored_key, value in self.buckets[index]:
-            if stored_key == key:
-                return value
+class BSTNode:
+    def __init__(self,key,value): self.key=key; self.value=value; self.left=None; self.right=None
+class BinarySearchTree:
+    def __init__(self): self.root=None; self.size=0
+    def insert(self,key,value):
+        if self.root is None: self.root=BSTNode(key,value); self.size=1; return True
+        n=self.root
+        while True:
+            if key==n.key: n.value=value; return False
+            if key<n.key:
+                if n.left is None: n.left=BSTNode(key,value); self.size+=1; return True
+                n=n.left
+            else:
+                if n.right is None: n.right=BSTNode(key,value); self.size+=1; return True
+                n=n.right
+    def search(self,key):
+        n=self.root
+        while n:
+            if key==n.key: return n.value
+            n=n.left if key<n.key else n.right
         return None
+    def _min_node(self,n):
+        while n.left: n=n.left
+        return n
+    def _delete(self,n,key):
+        if n is None: return None,False
+        if key<n.key: n.left,deleted=self._delete(n.left,key)
+        elif key>n.key: n.right,deleted=self._delete(n.right,key)
+        else:
+            deleted=True
+            if n.left is None: return n.right,True
+            if n.right is None: return n.left,True
+            successor=self._min_node(n.right); n.key,n.value=successor.key,successor.value
+            n.right,_=self._delete(n.right,successor.key)
+        return n,deleted
+    def delete(self,key):
+        self.root,deleted=self._delete(self.root,key)
+        if deleted: self.size-=1
+        return deleted
+    def _walk(self,order):
+        out=[]
+        def visit(n):
+            if not n:return
+            if order=="pre":out.append(n.key)
+            visit(n.left)
+            if order=="in":out.append(n.key)
+            visit(n.right)
+            if order=="post":out.append(n.key)
+        visit(self.root); return out
+    def inorder(self): return self._walk("in")
+    def preorder(self): return self._walk("pre")
+    def postorder(self): return self._walk("post")
+    def height_and_balance(self):
+        def calc(n):
+            if n is None:return 0,True
+            lh,lb=calc(n.left); rh,rb=calc(n.right)
+            return 1+max(lh,rh),lb and rb and abs(lh-rh)<=1
+        return calc(self.root)
+    def ascii_tree(self):
+        lines=[]
+        def draw(n,prefix="",label=""):
+            if n is None:return
+            lines.append(f"{prefix}{label}{n.key}")
+            if n.left or n.right:
+                draw(n.left,prefix+"   ","L-- "); draw(n.right,prefix+"   ","R-- ")
+        draw(self.root); return "\n".join(lines) if lines else "(kosong)"
 
-    def delete(self, key):
-        key = str(key)
-        index = self.hash_function(key)
-        bucket = self.buckets[index]
-        for posisi, (stored_key, value) in enumerate(bucket):
-            if stored_key == key:
-                del bucket[posisi]
-                self.size -= 1
-                return value
+class HashNode:
+    def __init__(self,key,value,next_node=None): self.key=key; self.value=value; self.next=next_node
+class HashTable:
+    def __init__(self,capacity=8,max_load_factor=0.75):
+        if max_load_factor<=0: raise ValueError("max_load_factor harus positif")
+        self.capacity=max(4,capacity); self.max_load_factor=max_load_factor
+        self.buckets=[None]*self.capacity; self.size=0; self.resize_count=0; self.collision_count=0
+    def hash_index(self,key):
+        value=0
+        for char in str(key): value=(value*31+ord(char))%self.capacity
+        return value
+    @property
+    def load_factor(self): return self.size/self.capacity
+    def _insert_no_resize(self,key,value):
+        i=self.hash_index(key); n=self.buckets[i]
+        while n:
+            if n.key==key: n.value=value; return
+            n=n.next
+        if self.buckets[i] is not None:self.collision_count+=1
+        self.buckets[i]=HashNode(key,value,self.buckets[i]); self.size+=1
+    def _resize(self,new_capacity):
+        old=self.buckets; self.capacity=new_capacity; self.buckets=[None]*new_capacity
+        self.size=0
+        for head in old:
+            n=head
+            while n:self._insert_no_resize(n.key,n.value); n=n.next
+        self.resize_count+=1
+    def put(self,key,value):
+        node=self.get_node(key)
+        if node:node.value=value; return
+        if (self.size+1)/self.capacity>self.max_load_factor:self._resize(self.capacity*2)
+        self._insert_no_resize(key,value)
+    def get_node(self,key):
+        n=self.buckets[self.hash_index(key)]
+        while n:
+            if n.key==key:return n
+            n=n.next
         return None
+    def get(self,key,default=None):
+        n=self.get_node(key); return n.value if n else default
+    def search(self,key): return self.get(key)
+    def delete(self,key):
+        i=self.hash_index(key); prev=None; n=self.buckets[i]
+        while n:
+            if n.key==key:
+                if prev is None:self.buckets[i]=n.next
+                else:prev.next=n.next
+                self.size-=1; return True
+            prev,n=n,n.next
+        return False
+    def bucket_keys(self,index):
+        out=[]; n=self.buckets[index]
+        while n:out.append(n.key); n=n.next
+        return out
 
-    def resize(self, new_capacity):
-        old_items = []
-        for bucket in self.buckets:
-            old_items.extend(bucket)
-        self.capacity = max(2, int(new_capacity))
-        self.buckets = [[] for _ in range(self.capacity)]
-        old_size = self.size
-        self.size = 0
-        for key, value in old_items:
-            self._insert_without_resize(key, value)
-        self.resize_count += 1
-        assert self.size == old_size
-
-    def collision_groups(self):
-        return [list(bucket) for bucket in self.buckets if len(bucket) > 1]
-
-    def display(self):
-        return {
-            index: list(bucket)
-            for index, bucket in enumerate(self.buckets)
-            if bucket
-        }
+class Graph:
+    def __init__(self): self.adjacency={}
+    def add_vertex(self,vertex):
+        if vertex not in self.adjacency:self.adjacency[vertex]=DynamicArray()
+    def add_edge(self,source,destination,weight=1.0,directed=False):
+        self.add_vertex(source); self.add_vertex(destination)
+        self.adjacency[source].append((destination,float(weight)))
+        if not directed:self.adjacency[destination].append((source,float(weight)))
+    def vertices(self): return list(self.adjacency)
+    def bfs(self,start):
+        if start not in self.adjacency:return []
+        seen={start}; order=[]; q=Queue(); q.enqueue(start)
+        while not q.is_empty():
+            v=q.dequeue(); order.append(v)
+            for neighbor,_ in self.adjacency[v]:
+                if neighbor not in seen:seen.add(neighbor); q.enqueue(neighbor)
+        return order
+    def dfs(self,start):
+        if start not in self.adjacency:return []
+        seen=set(); order=[]; stack=Stack(); stack.push(start)
+        while not stack.is_empty():
+            v=stack.pop()
+            if v in seen:continue
+            seen.add(v); order.append(v)
+            for neighbor,_ in reversed(self.adjacency[v].to_list()):
+                if neighbor not in seen:stack.push(neighbor)
+        return order
+    def display(self): return {v:e.to_list() for v,e in self.adjacency.items()}
