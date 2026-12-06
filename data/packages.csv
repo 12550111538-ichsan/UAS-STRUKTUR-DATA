@@ -1,0 +1,101 @@
+package_id,description,weight,destination,status,customer_id
+PKT000001,Barang simulasi kategori 1,1.2,Pekanbaru Barat,Menunggu,PLG0001
+PKT000002,Barang simulasi kategori 2,1.9,Pekanbaru Timur,Diproses,PLG0002
+PKT000003,Barang simulasi kategori 3,2.6,Tampan,Dalam Pengiriman,PLG0003
+PKT000004,Barang simulasi kategori 4,3.3,Marpoyan,Terkirim,PLG0004
+PKT000005,Barang simulasi kategori 5,0.5,Siak,Menunggu,PLG0005
+PKT000006,Barang simulasi kategori 1,1.2,Kampar,Diproses,PLG0006
+PKT000007,Barang simulasi kategori 2,1.9,Dumai,Dalam Pengiriman,PLG0007
+PKT000008,Barang simulasi kategori 3,2.6,Rumbai,Terkirim,PLG0008
+PKT000009,Barang simulasi kategori 4,3.3,Pekanbaru Barat,Menunggu,PLG0009
+PKT000010,Barang simulasi kategori 5,0.5,Pekanbaru Timur,Diproses,PLG0010
+PKT000011,Barang simulasi kategori 1,1.2,Tampan,Dalam Pengiriman,PLG0011
+PKT000012,Barang simulasi kategori 2,1.9,Marpoyan,Terkirim,PLG0012
+PKT000013,Barang simulasi kategori 3,2.6,Siak,Menunggu,PLG0013
+PKT000014,Barang simulasi kategori 4,3.3,Kampar,Diproses,PLG0014
+PKT000015,Barang simulasi kategori 5,0.5,Dumai,Dalam Pengiriman,PLG0015
+PKT000016,Barang simulasi kategori 1,1.2,Rumbai,Terkirim,PLG0016
+PKT000017,Barang simulasi kategori 2,1.9,Pekanbaru Barat,Menunggu,PLG0017
+PKT000018,Barang simulasi kategori 3,2.6,Pekanbaru Timur,Diproses,PLG0018
+PKT000019,Barang simulasi kategori 4,3.3,Tampan,Dalam Pengiriman,PLG0019
+PKT000020,Barang simulasi kategori 5,0.5,Marpoyan,Terkirim,PLG0020
+PKT000021,Barang simulasi kategori 1,1.2,Siak,Menunggu,PLG0021
+PKT000022,Barang simulasi kategori 2,1.9,Kampar,Diproses,PLG0022
+PKT000023,Barang simulasi kategori 3,2.6,Dumai,Dalam Pengiriman,PLG0023
+PKT000024,Barang simulasi kategori 4,3.3,Rumbai,Terkirim,PLG0024
+PKT000025,Barang simulasi kategori 5,0.5,Pekanbaru Barat,Menunggu,PLG0025
+PKT000026,Barang simulasi kategori 1,1.2,Pekanbaru Timur,Diproses,PLG0026
+PKT000027,Barang simulasi kategori 2,1.9,Tampan,Dalam Pengiriman,PLG0027
+PKT000028,Barang simulasi kategori 3,2.6,Marpoyan,Terkirim,PLG0028
+PKT000029,Barang simulasi kategori 4,3.3,Siak,Menunggu,PLG0029
+PKT000030,Barang simulasi kategori 5,0.5,Kampar,Diproses,PLG0030
+PKT000031,Barang simulasi kategori 1,1.2,Dumai,Dalam Pengiriman,PLG0031
+PKT000032,Barang simulasi kategori 2,1.9,Rumbai,Terkirim,PLG0032
+PKT000033,Barang simulasi kategori 3,2.6,Pekanbaru Barat,Menunggu,PLG0033
+PKT000034,Barang simulasi kategori 4,3.3,Pekanbaru Timur,Diproses,PLG0034
+PKT000035,Barang simulasi kategori 5,0.5,Tampan,Dalam Pengiriman,PLG0035
+PKT000036,Barang simulasi kategori 1,1.2,Marpoyan,Terkirim,PLG0036
+PKT000037,Barang simulasi kategori 2,1.9,Siak,Menunggu,PLG0037
+PKT000038,Barang simulasi kategori 3,2.6,Kampar,Diproses,PLG0038
+PKT000039,Barang simulasi kategori 4,3.3,Dumai,Dalam Pengiriman,PLG0039
+PKT000040,Barang simulasi kategori 5,0.5,Rumbai,Terkirim,PLG0040
+PKT000041,Barang simulasi kategori 1,1.2,Pekanbaru Barat,Menunggu,PLG0041
+PKT000042,Barang simulasi kategori 2,1.9,Pekanbaru Timur,Diproses,PLG0042
+PKT000043,Barang simulasi kategori 3,2.6,Tampan,Dalam Pengiriman,PLG0043
+PKT000044,Barang simulasi kategori 4,3.3,Marpoyan,Terkirim,PLG0044
+PKT000045,Barang simulasi kategori 5,0.5,Siak,Menunggu,PLG0045
+PKT000046,Barang simulasi kategori 1,1.2,Kampar,Diproses,PLG0046
+PKT000047,Barang simulasi kategori 2,1.9,Dumai,Dalam Pengiriman,PLG0047
+PKT000048,Barang simulasi kategori 3,2.6,Rumbai,Terkirim,PLG0048
+PKT000049,Barang simulasi kategori 4,3.3,Pekanbaru Barat,Menunggu,PLG0049
+PKT000050,Barang simulasi kategori 5,0.5,Pekanbaru Timur,Diproses,PLG0050
+PKT000051,Barang simulasi kategori 1,1.2,Tampan,Dalam Pengiriman,PLG0051
+PKT000052,Barang simulasi kategori 2,1.9,Marpoyan,Terkirim,PLG0052
+PKT000053,Barang simulasi kategori 3,2.6,Siak,Menunggu,PLG0053
+PKT000054,Barang simulasi kategori 4,3.3,Kampar,Diproses,PLG0054
+PKT000055,Barang simulasi kategori 5,0.5,Dumai,Dalam Pengiriman,PLG0055
+PKT000056,Barang simulasi kategori 1,1.2,Rumbai,Terkirim,PLG0056
+PKT000057,Barang simulasi kategori 2,1.9,Pekanbaru Barat,Menunggu,PLG0057
+PKT000058,Barang simulasi kategori 3,2.6,Pekanbaru Timur,Diproses,PLG0058
+PKT000059,Barang simulasi kategori 4,3.3,Tampan,Dalam Pengiriman,PLG0059
+PKT000060,Barang simulasi kategori 5,0.5,Marpoyan,Terkirim,PLG0060
+PKT000061,Barang simulasi kategori 1,1.2,Siak,Menunggu,PLG0061
+PKT000062,Barang simulasi kategori 2,1.9,Kampar,Diproses,PLG0062
+PKT000063,Barang simulasi kategori 3,2.6,Dumai,Dalam Pengiriman,PLG0063
+PKT000064,Barang simulasi kategori 4,3.3,Rumbai,Terkirim,PLG0064
+PKT000065,Barang simulasi kategori 5,0.5,Pekanbaru Barat,Menunggu,PLG0065
+PKT000066,Barang simulasi kategori 1,1.2,Pekanbaru Timur,Diproses,PLG0066
+PKT000067,Barang simulasi kategori 2,1.9,Tampan,Dalam Pengiriman,PLG0067
+PKT000068,Barang simulasi kategori 3,2.6,Marpoyan,Terkirim,PLG0068
+PKT000069,Barang simulasi kategori 4,3.3,Siak,Menunggu,PLG0069
+PKT000070,Barang simulasi kategori 5,0.5,Kampar,Diproses,PLG0070
+PKT000071,Barang simulasi kategori 1,1.2,Dumai,Dalam Pengiriman,PLG0071
+PKT000072,Barang simulasi kategori 2,1.9,Rumbai,Terkirim,PLG0072
+PKT000073,Barang simulasi kategori 3,2.6,Pekanbaru Barat,Menunggu,PLG0073
+PKT000074,Barang simulasi kategori 4,3.3,Pekanbaru Timur,Diproses,PLG0074
+PKT000075,Barang simulasi kategori 5,0.5,Tampan,Dalam Pengiriman,PLG0075
+PKT000076,Barang simulasi kategori 1,1.2,Marpoyan,Terkirim,PLG0076
+PKT000077,Barang simulasi kategori 2,1.9,Siak,Menunggu,PLG0077
+PKT000078,Barang simulasi kategori 3,2.6,Kampar,Diproses,PLG0078
+PKT000079,Barang simulasi kategori 4,3.3,Dumai,Dalam Pengiriman,PLG0079
+PKT000080,Barang simulasi kategori 5,0.5,Rumbai,Terkirim,PLG0080
+PKT000081,Barang simulasi kategori 1,1.2,Pekanbaru Barat,Menunggu,PLG0081
+PKT000082,Barang simulasi kategori 2,1.9,Pekanbaru Timur,Diproses,PLG0082
+PKT000083,Barang simulasi kategori 3,2.6,Tampan,Dalam Pengiriman,PLG0083
+PKT000084,Barang simulasi kategori 4,3.3,Marpoyan,Terkirim,PLG0084
+PKT000085,Barang simulasi kategori 5,0.5,Siak,Menunggu,PLG0085
+PKT000086,Barang simulasi kategori 1,1.2,Kampar,Diproses,PLG0086
+PKT000087,Barang simulasi kategori 2,1.9,Dumai,Dalam Pengiriman,PLG0087
+PKT000088,Barang simulasi kategori 3,2.6,Rumbai,Terkirim,PLG0088
+PKT000089,Barang simulasi kategori 4,3.3,Pekanbaru Barat,Menunggu,PLG0089
+PKT000090,Barang simulasi kategori 5,0.5,Pekanbaru Timur,Diproses,PLG0090
+PKT000091,Barang simulasi kategori 1,1.2,Tampan,Dalam Pengiriman,PLG0091
+PKT000092,Barang simulasi kategori 2,1.9,Marpoyan,Terkirim,PLG0092
+PKT000093,Barang simulasi kategori 3,2.6,Siak,Menunggu,PLG0093
+PKT000094,Barang simulasi kategori 4,3.3,Kampar,Diproses,PLG0094
+PKT000095,Barang simulasi kategori 5,0.5,Dumai,Dalam Pengiriman,PLG0095
+PKT000096,Barang simulasi kategori 1,1.2,Rumbai,Terkirim,PLG0096
+PKT000097,Barang simulasi kategori 2,1.9,Pekanbaru Barat,Menunggu,PLG0097
+PKT000098,Barang simulasi kategori 3,2.6,Pekanbaru Timur,Diproses,PLG0098
+PKT000099,Barang simulasi kategori 4,3.3,Tampan,Dalam Pengiriman,PLG0099
+PKT000100,Barang simulasi kategori 5,0.5,Marpoyan,Terkirim,PLG0100
