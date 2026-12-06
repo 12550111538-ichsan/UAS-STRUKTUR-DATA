@@ -1,67 +1,40 @@
-# Sistem Manajemen Distribusi dan Pengiriman Barang
-**Project UAS Struktur Data (PIF251315) — Kelompok 3**
+# Sistem Manajemen Distribusi dan Pengiriman Barang — Kelompok 3
 
-Ketua: MHD Ichsanul Amirulah (12550111538)  
-Anggota: Fauzan Djohan Akbar (12550111405)  
-Bahasa: Python 3.10+ dengan OOP, antarmuka CLI.
+Proyek UAS Struktur Data (PIF251315), Python OOP dan CLI.
 
-## Status pengerjaan
-- **Progres 1:** analisis kebutuhan, rancangan ADT/kelas, pemetaan struktur data, dan prototype awal.
-- **Progres 2:** implementasi dan integrasi Array/List, Linked List, Stack, Queue, BST, dan Hash Table.
-- **Progres 3:** selesai — Graph adjacency list, BFS/DFS, integrasi CLI, pengujian otomatis, benchmark 100/1.000/10.000 data, grafik, dan dokumentasi fungsi.
+## Identitas
+- Kelompok 3
+- Ketua: MHD ICHSANUL AMIRULAH — 12550111538
+- Anggota: FAUZAN DJOHAN AKBAR — 12550111405
 
-## Struktur file
-- `main.py` — entry point CLI dan opsi self-test.
-- `app.py` — integrasi fitur aplikasi distribusi.
-- `models.py` — model entitas Paket, Pelanggan, Kurir, Pengiriman, Lokasi.
-- `structures.py` — implementasi manual Linked List, Stack, Queue, BST, Hash Table.
-- `test_progress2.py` — pengujian otomatis struktur data dan integrasi.
-- `JALANKAN_PROGRAM.bat` — shortcut menjalankan program pada Windows.
-
-## Menjalankan aplikasi
-Pastikan Python 3.10 atau lebih baru terpasang. Buka terminal pada folder repository, lalu jalankan:
-
+## Menjalankan
+Persyaratan Python 3.10+. Buka terminal di folder yang berisi main.py:
 ```bash
 python main.py
-```
-
-Menjalankan pengujian Progres 2:
-
-```bash
 python main.py --self-test
+python main.py --benchmark
 ```
+Di Windows dapat menjalankan JALANKAN_PROGRAM.bat.
 
-## Pemetaan struktur data
-| Struktur data | Pemanfaatan |
-|---|---|
-| Array/List | Katalog utama paket dan daftar pelanggan |
-| Linked List | Riwayat perubahan status tiap paket |
-| Stack | Undo perubahan status terakhir (LIFO) |
-| Queue | Antrean paket yang diproses (FIFO) |
-| BST | Pencarian, penambahan, penghapusan, dan traversal paket berdasarkan ID |
-| Hash Table | Pencarian pelanggan berdasarkan ID, collision chaining, load factor, resizing |
-| Graph | Jaringan lokasi menggunakan adjacency list; BFS dan DFS tersedia pada paket kode final |
+## Struktur data
+- Dynamic Array: katalog paket; append, insert, akses, update, delete, resize.
+- Linked List: riwayat perubahan status paket.
+- Stack: undo status dengan LIFO; undo dispatch membatalkan shipment yang dibuat.
+- Queue: antrean FIFO.
+- BST: indeks paket; insert, search, delete, preorder, inorder, postorder, tinggi, keseimbangan, visualisasi ASCII.
+- Hash Table: indeks pelanggan dan kurir; separate chaining, collision handling, load factor, resizing.
+- Graph: adjacency list, sisi berarah/tidak berarah, berbobot/tidak berbobot, BFS dan DFS.
 
-Hash Table menggunakan separate chaining. Kapasitas awal 8 dan resizing otomatis ketika load factor melewati 0,75. Data yang dimuat otomatis merupakan 100 record simulasi paket dan 100 record simulasi pelanggan; tidak menggunakan data pribadi nyata.
+## Fitur
+Dashboard; daftar/tambah/cari/hapus paket; validasi data; perubahan status dan riwayat; undo; antrean dan dispatch; pencarian pelanggan; eksplorasi Graph; traversal/visualisasi BST; daftar kurir dan shipment.
 
-## Catatan akademik
-BST biasa memiliki kompleksitas rata-rata O(log n) pada data yang relatif seimbang, tetapi worst-case O(n) ketika pohon skewed. Operasi Hash Table rata-rata O(1) dengan distribusi hash yang baik, dan worst-case O(n) akibat collision. Linked List search/delete berbasis pencarian node adalah O(n), sedangkan insert di tail O(1). Queue dan Stack push/pop/enqueue/dequeue O(1).
+Perubahan status menyinkronkan shipment terkait. Penghapusan paket membersihkan seluruh shipment, riwayat, antrean, dan undo terkait. Dispatch memilih kurir dengan area layanan yang cocok jika tersedia, lalu fallback ke kurir pertama.
 
-Self-test terpadu dan benchmark 100/1.000/10.000 record telah dijalankan. Hasil dan batasan pengukuran dicantumkan pada laporan akhir dan file benchmark_results.csv di dalam paket kode.
+## Dataset
+Folder data berisi 100 paket, 100 pelanggan, 10 kurir, 100 shipment awal, dan 9 wilayah. Semua data simulasi. Bobot Graph adalah jarak simulasi, bukan jarak jalan aktual.
 
+## Benchmark
+Mengukur insert, search, delete pada Array/List, Linked List, BST, dan Hash Table untuk n=100, 1.000, 10.000. Search memakai 300 target acak dengan seed tetap; delete memakai target unik acak. Setup struktur dikecualikan dari waktu operasi. Hasil CSV, metadata, dan grafik disimpan di results/. Hasil bergantung pada perangkat.
 
-## Paket kode final Progres 1-3
-
-Unduh **KODE_PYTHON_UAS_STRUKTUR_DATA_KELOMPOK_3.zip** dari daftar file repository, lalu ekstrak ke satu folder. Arsip berisi source Python final:
-- main.py, app.py, models.py, structures.py
-- test_progress2.py dan test_progress3.py
-- benchmark.py
-
-Dokumentasi rinci seluruh fungsi dan method tersedia di [DOKUMENTASI_FUNGSI.md](DOKUMENTASI_FUNGSI.md). Paket kode menyediakan menu Graph, BFS, dan DFS, pengujian terpadu, serta benchmark.
-
-Perintah benchmark:
-```bash
-python benchmark.py --sizes 100 1000 10000 --repeats 3 --output-dir results
-```
-
-Catatan: angka bobot pada Graph merupakan data simulasi, bukan jarak jalan aktual. BST aplikasi dapat menjadi skewed ketika menerima ID berurutan; kondisi tersebut dijelaskan dalam laporan akhir.
+## Batasan
+BST tidak self-balancing sehingga dapat skewed untuk urutan input tertentu. Pemilihan kurir berbasis area sederhana, belum optimasi rute/beban kerja. Graph belum terhubung ke layanan peta.
