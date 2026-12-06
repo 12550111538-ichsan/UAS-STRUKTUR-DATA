@@ -113,10 +113,9 @@ class DistributionApp:
         p=self.get_package(package_id)
         if p is None:return False,"Paket sudah tidak tersedia."
         p.status=old
+        for sh in self.shipments:
+            if sh.package_id==package_id:sh.status=old
         if shipment_id:self.shipments.remove_first(lambda sh:sh.shipment_id==shipment_id)
-        else:
-            for sh in self.shipments:
-                if sh.package_id==package_id:sh.status=old
         self.package_histories[package_id].append(HistoryEvent(self._now(),old,f"Undo perubahan dari {changed}"))
         if old=="Menunggu" and not self.pending_queue.contains(package_id):self.pending_queue.enqueue(package_id)
         elif old in {"Dalam Pengiriman","Terkirim","Dibatalkan"}:self.pending_queue.remove(package_id)
